@@ -108,6 +108,11 @@
 - **安装版**（`Aura-Isle_*_x64-setup.exe`）：按向导安装，当前用户安装，无需管理员权限。
 - **免安装版**（`Aura-Isle_*_x64.exe`）：双击即可运行，无需安装。
 
+也可以从网盘下载（文件目录「灵屿」）：
+
+- **夸克网盘**：[https://pan.quark.cn/s/576bec899856?pwd=BPL9](https://pan.quark.cn/s/576bec899856?pwd=BPL9)（提取码：`BPL9`）
+- **百度网盘**：[https://pan.baidu.com/s/1kBMrz4Ik2-PO1uK2pTbo1w?pwd=nf9m](https://pan.baidu.com/s/1kBMrz4Ik2-PO1uK2pTbo1w?pwd=nf9m)（提取码：`nf9m`）
+
 运行要求：Windows 10 / 11 x64；系统需要 WebView2 运行时（Windows 11 与大多数 Windows 10 已自带，缺失时请先从微软官网安装）。
 
 ### 首次使用
