@@ -73,7 +73,7 @@
 前往 [GitHub Releases](https://github.com/lcyaimer/RYJS-AuraIsle/releases) 下载最新版本：
 
 - **安装版**（`灵屿Aura Isle_*_x64-setup.exe`）：按向导安装，当前用户安装，无需管理员权限。
-- **免安装版**（`Aura-Isle_*_x64.exe`）：双击即可运行，无需安装。
+- **免安装版**（`灵屿Aura Isle_*_x64.exe`）：双击即可运行，无需安装。
 
 运行要求：Windows 10 / 11 x64；系统需要 WebView2 运行时（Windows 11 与大多数 Windows 10 已自带，缺失时请先从微软官网安装）。
 
