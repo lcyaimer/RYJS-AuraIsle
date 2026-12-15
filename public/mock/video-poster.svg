@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#17233c"/>
+      <stop offset=".55" stop-color="#2d2134"/>
+      <stop offset="1" stop-color="#09090e"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffdca8"/>
+      <stop offset=".5" stop-color="#ff9368" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#ff6f61" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#233a4e"/>
+      <stop offset="1" stop-color="#070a10"/>
+    </linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="34"/></filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="table" tableValues="0 .12"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <circle cx="742" cy="346" r="220" fill="url(#sun)" filter="url(#blur)" opacity=".9"/>
+  <circle cx="742" cy="346" r="92" fill="#ffd1a1" opacity=".82"/>
+  <path d="M0 488 Q 260 430 510 474 T 1200 442 V 800 H 0 Z" fill="url(#water)" opacity=".95"/>
+  <g stroke="#ffbe9f" opacity=".22">
+    <path d="M560 520 Q 742 496 930 520"/>
+    <path d="M500 562 Q 742 526 1010 566"/>
+    <path d="M420 624 Q 742 566 1110 632"/>
+    <path d="M350 692 Q 742 630 1160 706"/>
+  </g>
+  <g opacity=".5" fill="#f5f1e8" font-family="Segoe UI, sans-serif">
+    <text x="72" y="94" font-size="18" letter-spacing="9">AURA FILM / 001</text>
+    <text x="72" y="706" font-size="15" letter-spacing="5" opacity=".55">A 30-SECOND STUDY OF LIGHT</text>
+    <text x="1128" y="706" font-size="15" letter-spacing="5" text-anchor="end" opacity=".55">00:30 · 2026</text>
+  </g>
+  <g transform="translate(600 382)">
+    <circle r="58" fill="#ffffff" opacity=".12"/>
+    <circle r="58" fill="none" stroke="#ffffff" stroke-opacity=".45"/>
+    <path d="M-12 -24 L30 0 L-12 24 Z" fill="#ffffff" opacity=".92"/>
+  </g>
+  <rect width="1200" height="800" filter="url(#grain)" opacity=".5"/>
+  <g transform="translate(78 138)" opacity=".7">
+    <circle cx="0" cy="0" r="4" fill="#ff9d85"/>
+    <text x="18" y="6" fill="#ffd3c3" font-family="Segoe UI, sans-serif" font-size="17" letter-spacing="3">AURA 影像展 · 流动的情绪</text>
+  </g>
+</svg>

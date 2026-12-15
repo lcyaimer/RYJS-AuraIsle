@@ -1,0 +1,85 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "灵屿Aura Isle",
+  "version": "0.3.0",
+  "identifier": "com.auraisle.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [
+      {
+        "label": "main",
+        "title": "灵屿Aura Isle",
+        "width": 600,
+        "height": 156,
+        "minWidth": 240,
+        "minHeight": 34,
+        "resizable": false,
+        "maximizable": false,
+        "minimizable": false,
+        "closable": false,
+        "decorations": false,
+        "transparent": true,
+        "shadow": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "visible": false,
+        "focus": false,
+        "center": false
+      },
+      {
+        "label": "sub-island",
+        "title": "灵屿Aura Isle 副岛",
+        "width": 86,
+        "height": 36,
+        "minWidth": 44,
+        "minHeight": 34,
+        "resizable": false,
+        "maximizable": false,
+        "minimizable": false,
+        "closable": false,
+        "decorations": false,
+        "transparent": true,
+        "shadow": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "visible": false,
+        "focus": false,
+        "center": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": [
+          "SimpChinese",
+          "English"
+        ],
+        "installerHooks": "./nsis-hooks.nsh"
+      }
+    },
+    "shortDescription": "灵屿Aura Isle — 桌面灵动岛提醒、记事与媒体工具。",
+    "longDescription": "灵屿Aura Isle 是一款常驻 Windows 桌面顶部的灵动岛助手，把时间、音乐歌词、提醒、记事本、外设电量与系统音量收进一颗会收放的小胶囊。"
+  }
+}

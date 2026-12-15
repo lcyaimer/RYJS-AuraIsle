@@ -1,0 +1,38 @@
+{
+  "name": "aura-isle",
+  "version": "0.3.0",
+  "description": "灵屿Aura Isle — 灵动岛式桌面通知与系统媒体",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build",
+    "icon:gen": "node scripts/generate-icon.mjs"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.12.5",
+    "@tauri-apps/plugin-autostart": "^2.7.0",
+    "@tauri-apps/plugin-global-shortcut": "^2.4.1",
+    "@tauri-apps/plugin-http": "^2.9.0",
+    "element-plus": "^2.14.8",
+    "lucide-vue-next": "^0.577.0",
+    "vue": "^3.5.46"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.12.6",
+    "@vitejs/plugin-vue": "^6.0.11",
+    "autoprefixer": "^10.7.0",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^3.4.19",
+    "vite": "^8.4.0"
+  },
+  "author": "灵屿Aura Isle",
+  "engines": {
+    "node": ">=20"
+  }
+}

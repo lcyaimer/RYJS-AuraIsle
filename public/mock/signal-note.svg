@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c1220"/>
+      <stop offset=".5" stop-color="#193448"/>
+      <stop offset="1" stop-color="#09110f"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#74f0d2" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#74f0d2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#74f0d2" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#a6ffe9"/>
+      <stop offset="1" stop-color="#74f0d2" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="26"/></filter>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <ellipse cx="870" cy="330" rx="350" ry="280" fill="url(#glow)" filter="url(#blur)" opacity=".28"/>
+  <g transform="translate(0 400)">
+    <path d="M-40 90 Q 180 -60 360 66 T 720 52 T 1240 20" fill="none" stroke="url(#line)" stroke-width="2"/>
+    <path d="M-40 130 Q 200 -10 390 108 T 760 92 T 1240 68" fill="none" stroke="url(#line)" stroke-width="1" opacity=".5"/>
+    <path d="M-40 168 Q 220 40 420 150 T 800 132 T 1240 116" fill="none" stroke="url(#line)" stroke-width=".8" opacity=".3"/>
+  </g>
+  <text x="80" y="120" fill="#b8fff0" font-family="Segoe UI, sans-serif" font-size="18" letter-spacing="9" opacity=".65">AURA SIGNAL</text>
+  <text x="80" y="256" fill="#f2fbf8" font-family="Segoe UI, sans-serif" font-size="78" font-weight="600" letter-spacing="-2">岛外信号</text>
+  <text x="80" y="318" fill="#a3c6be" font-family="Segoe UI, sans-serif" font-size="26" font-weight="300" letter-spacing="1">一封来自系统深处的短讯</text>
+  <g transform="translate(80 558)" fill="#d7fff4" font-family="Segoe UI, sans-serif">
+    <text font-size="16" letter-spacing="4" opacity=".5">SYSTEM PULSE</text>
+    <text y="42" font-size="20" opacity=".8">稳定 · 清晰 · 只在你需要时出现</text>
+  </g>
+  <g transform="translate(930 160)" fill="none" stroke="#74f0d2">
+    <circle r="60" opacity=".2"/>
+    <circle r="95" opacity=".12"/>
+    <circle r="130" opacity=".06"/>
+    <circle r="5" fill="#74f0d2" stroke="none"/>
+    <path d="M-20 6 L-5 21 L28 -16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".8" transform="translate(0 0)"/>
+  </g>
+</svg>

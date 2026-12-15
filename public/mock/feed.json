@@ -1,0 +1,77 @@
+{
+  "updatedAt": "2026-11-27T20:00:00+08:00",
+  "source": "Aura Isle 本地演示数据",
+  "items": [
+    {
+      "id": "aura-signal-20261127-01",
+      "type": "image",
+      "title": "限时兑换 · Aura 星屿会员 7 天",
+      "summary": "专属兑换码已送达，请在今晚 23:59 前领取。点击右侧图标即可复制。",
+      "content": "感谢你成为 Aura Isle 的早期岛民。\n\n这是为你准备的 7 天星屿会员体验：更安静的专注模式、更长的消息留存，以及四款音波主题。\n\n兑换方式：复制兑换码，在「设置 → 账户 → 兑换」中输入即可。每个兑换码仅可使用一次。\n\n如遇问题，请通过岛内消息中心回复「帮助」。",
+      "images": ["/mock/aurora-ticket.svg"],
+      "urgent": true,
+      "timeLimited": true,
+      "expiresInHours": 18,
+      "publishedMinutesAgo": 6,
+      "copyText": "AURA-7DAY-8K2M",
+      "copyLabel": "兑换码",
+      "source": "Aura 官方",
+      "link": ""
+    },
+    {
+      "id": "aura-video-20261127-02",
+      "type": "video",
+      "title": "把情绪装进 30 秒｜Aura 影像展",
+      "summary": "一段关于光、呼吸与留白的小实验。适合在夜里戴上耳机观看。",
+      "content": "这则影像没有旁白，只有潮汐、风声和一段未完成的旋律。\n\n我们想表达的是：真正舒服的科技，应该像海岸线一样，存在但不打扰。\n\n视频为演示素材（CC0），用于展示图文 / 视频消息卡片。",
+      "video": {
+        "url": "/mock/aura-motion.mp4",
+        "poster": "/mock/video-poster.svg"
+      },
+      "publishedMinutesAgo": 48,
+      "source": "Aura 影像实验室",
+      "link": ""
+    },
+    {
+      "id": "aura-note-20261127-03",
+      "type": "text",
+      "title": "版本 0.1.0 · 岛上新",
+      "summary": "常驻托盘、限时消息优先、四款可切换音波、蓝牙 / 2.4G 电量监测已就绪。",
+      "content": "本次更新：\n\n• 灵动岛常驻桌面顶部，自动置顶并支持托盘收起。\n• 信息接口每 5 分钟轮询一次；紧急与限时消息会优先出现。\n• 新增网易云音乐接入能力，填写自建 API 地址后可扫码登录。\n• 内置三首原创演示音轨，支持四款实时音波样式。\n• 外设电量监控：读取 Windows 蓝牙设备电量，并提供离线演示外设。\n\n下一次更新将加入更多平台适配与消息动作。",
+      "publishedMinutesAgo": 160,
+      "source": "Aura 产品团队",
+      "link": ""
+    },
+    {
+      "id": "aura-design-20261127-04",
+      "type": "image",
+      "title": "设计手记 No.07：让信息自然呼吸",
+      "summary": "我们为什么把通知做成一颗会收缩的胶囊，而不是一块永远张开的屏幕。",
+      "content": "一条通知应该拥有自己的节奏。\n\n当它抵达时，岛会轻轻亮起；当它被读完后，岛会收回到时间里。没有常驻的红点，也没有打断工作的横幅。\n\n在信息密度和呼吸感之间，我们选择了后者。因为注意力是这个时代最昂贵的资源。",
+      "images": ["/mock/design-notes.svg"],
+      "publishedMinutesAgo": 320,
+      "source": "Aura 设计组",
+      "copy": {
+        "label": "设计关键词",
+        "value": "AURA / BREATHE / CAPSULE"
+      },
+      "link": ""
+    },
+    {
+      "id": "aura-service-20261127-05",
+      "type": "image",
+      "title": "岛内服务维护预告",
+      "summary": "11 月 29 日 02:00–02:20 进行消息通道维护，期间推送可能延迟。",
+      "content": "为了更稳定的推送体验，我们将在 11 月 29 日凌晨进行短时维护。\n\n维护窗口：02:00–02:20（UTC+8）\n影响范围：消息轮询、兑换码校验。\n\n音乐播放与外设电量监控不受影响。",
+      "images": ["/mock/signal-note.svg"],
+      "urgent": true,
+      "timeLimited": true,
+      "expiresInHours": 36,
+      "publishedMinutesAgo": 520,
+      "source": "Aura 服务状态",
+      "copyText": "STATUS-AURA-1129",
+      "copyLabel": "服务追踪号",
+      "link": ""
+    }
+  ]
+}

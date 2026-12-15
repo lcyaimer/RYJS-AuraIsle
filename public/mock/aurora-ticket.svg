@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#05050a"/>
+      <stop offset=".55" stop-color="#11122a"/>
+      <stop offset="1" stop-color="#05050a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="55%">
+      <stop offset="0" stop-color="#9370ff" stop-opacity=".9"/>
+      <stop offset=".45" stop-color="#4b8cff" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#05050a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="stroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8aa7ff"/>
+      <stop offset=".5" stop-color="#bba2ff"/>
+      <stop offset="1" stop-color="#74f0d2"/>
+    </linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="46"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="2"/></filter>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <ellipse cx="620" cy="360" rx="420" ry="300" fill="url(#glow)" filter="url(#blur)" opacity=".75"/>
+  <g opacity=".22" stroke="#ffffff" stroke-width=".7">
+    <path d="M0 610 Q 300 410 600 560 T 1200 480"/>
+    <path d="M0 650 Q 320 450 620 600 T 1200 520"/>
+    <path d="M0 690 Q 350 500 650 640 T 1200 560"/>
+  </g>
+  <text x="88" y="150" fill="#b9c6ff" font-family="Segoe UI, sans-serif" font-size="20" letter-spacing="12" opacity=".65">AURA ISLE / MEMBERSHIP</text>
+  <text x="88" y="330" fill="#f7f7ff" font-family="Segoe UI, sans-serif" font-size="106" font-weight="700" letter-spacing="-4">限时邀请</text>
+  <text x="88" y="402" fill="#b9c6ff" font-family="Segoe UI, sans-serif" font-size="34" font-weight="300" letter-spacing="2">ISLAND MEMBERSHIP · 7 DAYS</text>
+  <g transform="translate(88 492)">
+    <rect width="700" height="132" rx="28" fill="#ffffff" opacity=".055" stroke="#ffffff" stroke-opacity=".12"/>
+    <text x="34" y="54" fill="#aab4d9" font-family="Segoe UI, sans-serif" font-size="19" letter-spacing="4">INVITE CODE</text>
+    <text x="34" y="104" fill="#ffffff" font-family="Cascadia Code, Consolas, monospace" font-size="38" letter-spacing="5">AURA-7DAY-8K2M</text>
+    <g transform="translate(600 30)" opacity=".7">
+      <circle cx="36" cy="36" r="35" fill="none" stroke="url(#stroke)" stroke-width="1.5"/>
+      <path d="M22 38c8-18 20-18 28 0M22 32c8 18 20 18 28 0" stroke="#8cebd6" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g fill="#ffffff" font-family="Segoe UI, sans-serif">
+    <text x="88" y="700" font-size="18" opacity=".45" letter-spacing="2">VALID UNTIL 2026.12.05</text>
+    <text x="902" y="700" font-size="18" opacity=".45" text-anchor="end" letter-spacing="2">AURA OFFICIAL</text>
+  </g>
+  <g transform="translate(986 104)" opacity=".7">
+    <circle cx="0" cy="0" r="74" fill="none" stroke="url(#stroke)" stroke-width="1"/>
+    <circle cx="0" cy="0" r="54" fill="none" stroke="#ffffff" stroke-opacity=".18"/>
+    <circle cx="0" cy="-54" r="5" fill="#74f0d2" filter="url(#soft)"/>
+    <path d="M-18 8 Q 0 -28 18 8" fill="none" stroke="#b9c6ff" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>

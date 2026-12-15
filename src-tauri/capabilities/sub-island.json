@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "sub-island",
+  "description": "Permissions for the compact sub-island HUD window",
+  "windows": ["sub-island"],
+  "permissions": ["core:default"]
+}

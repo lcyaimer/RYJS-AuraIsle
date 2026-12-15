@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f1eee7"/>
+      <stop offset="1" stop-color="#d9d4c9"/>
+    </linearGradient>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#15161a"/>
+      <stop offset="1" stop-color="#30323a"/>
+    </linearGradient>
+    <radialGradient id="ball" cx="40%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#b7c9ff"/>
+      <stop offset=".45" stop-color="#6c79d6"/>
+      <stop offset="1" stop-color="#28275c"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#1b1c20" stroke-opacity=".07"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="800" fill="url(#paper)"/>
+  <rect width="1200" height="800" fill="url(#grid)"/>
+  <text x="80" y="112" fill="#191a1e" font-family="Segoe UI, sans-serif" font-size="19" letter-spacing="8" opacity=".55">DESIGN NOTES / 07</text>
+  <text x="80" y="232" fill="url(#ink)" font-family="Georgia, serif" font-size="86" font-weight="700">让信息</text>
+  <text x="80" y="330" fill="url(#ink)" font-family="Georgia, serif" font-size="86" font-weight="700">自然呼吸</text>
+  <line x1="80" y1="402" x2="520" y2="402" stroke="#191a1e" stroke-opacity=".25"/>
+  <text x="80" y="456" fill="#3b3c42" font-family="Segoe UI, sans-serif" font-size="22" line-height="1.7">A capsule should never shout.</text>
+  <text x="80" y="492" fill="#3b3c42" font-family="Segoe UI, sans-serif" font-size="22">It appears, it listens, it lets go.</text>
+  <g transform="translate(740 92)">
+    <circle cx="210" cy="270" r="224" fill="url(#ball)"/>
+    <ellipse cx="210" cy="270" rx="258" ry="105" fill="none" stroke="#202126" stroke-opacity=".45" transform="rotate(-22 210 270)"/>
+    <ellipse cx="210" cy="270" rx="190" ry="300" fill="none" stroke="#ffffff" stroke-opacity=".2" transform="rotate(28 210 270)"/>
+    <circle cx="436" cy="158" r="17" fill="#ffd37a"/>
+    <circle cx="70" cy="492" r="10" fill="#74f0d2"/>
+    <path d="M-60 578 C 100 500 190 640 352 548 S 570 470 660 540" fill="none" stroke="#1e1f23" stroke-width="2" stroke-opacity=".4"/>
+  </g>
+  <g transform="translate(80 618)" fill="#1c1d22" font-family="Segoe UI, sans-serif">
+    <text font-size="18" letter-spacing="4" opacity=".5">AURA ISLE — FORM STUDY</text>
+    <text y="48" font-size="16" opacity=".35">01 / COMPOSITION · 02 / RHYTHM · 03 / RESTRAINT</text>
+  </g>
+  <g transform="translate(1060 680)" opacity=".5">
+    <path d="M0 40 L40 0 L80 40 L40 80 Z" fill="none" stroke="#1c1d22"/>
+    <circle cx="40" cy="40" r="10" fill="#1c1d22"/>
+  </g>
+</svg>
