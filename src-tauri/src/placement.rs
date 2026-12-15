@@ -6,6 +6,7 @@ use tauri::{AppHandle, Emitter, Manager, WebviewWindow};
 
 const ISLAND_MARGIN: f64 = 8.0;
 const CENTER_SNAP_DISTANCE: f64 = 100.0;
+const EDGE_SNAP_DISTANCE: f64 = 100.0;
 const HORIZONTAL_WIDTH: f64 = 300.0;
 const HORIZONTAL_HEIGHT: f64 = 36.0;
 const HOVER_WIDTH: f64 = 600.0;
@@ -577,9 +578,11 @@ fn is_left_button_down() -> bool {
         != 0
 }
 
-/// Where a dropped pill lands. Only a drop close to the middle of the work
-/// area snaps: it goes to the exact centre. The screen edges never snap, so a
-/// pill placed near the top / bottom / sides stays where the user released it.
+/// Where a dropped pill lands. Near the top-centre or bottom-centre it docks
+/// (mode `top` / `bottom`) with the same 8 px margin the mode uses on restore;
+/// near the exact middle it snaps to the centre; the left / right edges and
+/// off-centre top / bottom edges never snap, so a pill released there stays
+/// where the user dropped it.
 fn snap_drop_position(
     desired_pill_x: i32,
     desired_pill_y: i32,
@@ -589,12 +592,31 @@ fn snap_drop_position(
     scale: f64,
 ) -> (IslandMode, i32, i32, bool) {
     let snap = (CENTER_SNAP_DISTANCE * scale).round() as i32;
+    let edge_snap = (EDGE_SNAP_DISTANCE * scale).round() as i32;
+    let margin = margin_px(scale);
     let pill_center_x = desired_pill_x + pill_width / 2;
-    let pill_center_y = desired_pill_y + pill_height / 2;
     let center_x = work.center_x();
+    let near_middle_x = (pill_center_x - center_x).abs() <= snap;
+
+    if near_middle_x && desired_pill_y - work.y <= edge_snap {
+        let x = centered_x(work, pill_width);
+        let y = clamp(work.y + margin, work.y, max_y(work, pill_height));
+        return (IslandMode::Top, x, y, true);
+    }
+    let pill_bottom = desired_pill_y + pill_height;
+    if near_middle_x && work.bottom() - pill_bottom <= edge_snap {
+        let x = centered_x(work, pill_width);
+        let y = clamp(
+            work.bottom() - pill_height - margin,
+            work.y,
+            max_y(work, pill_height),
+        );
+        return (IslandMode::Bottom, x, y, true);
+    }
+
+    let pill_center_y = desired_pill_y + pill_height / 2;
     let center_y = work.y + work.height / 2;
-    let near_center =
-        (pill_center_x - center_x).abs() <= snap && (pill_center_y - center_y).abs() <= snap;
+    let near_center = near_middle_x && (pill_center_y - center_y).abs() <= snap;
     if near_center {
         let x = centered_x(work, pill_width);
         let y = work.y + (work.height - pill_height).max(0) / 2;
@@ -1008,16 +1030,56 @@ mod tests {
     }
 
     #[test]
-    fn does_not_snap_at_edges() {
+    fn snaps_to_top_and_bottom_center() {
+        let work = work();
+        let (mode, x, y, snapped) = snap_drop_position(1180, 60, work, 300, 36, 1.0);
+        assert!(snapped);
+        assert_eq!(mode, IslandMode::Top);
+        assert_eq!((x, y), (1130, 8));
+
+        let (mode, x, y, snapped) = snap_drop_position(1210, 1310, work, 300, 36, 1.0);
+        assert!(snapped);
+        assert_eq!(mode, IslandMode::Bottom);
+        assert_eq!((x, y), (1130, 1356));
+    }
+
+    #[test]
+    fn snaps_to_top_and_bottom_center_at_scaled_dpi() {
+        let work = WorkArea {
+            x: 0,
+            y: 0,
+            width: 3840,
+            height: 2100,
+        };
+        // 1.5× scale: thresholds are 150 px, margin is 12 px.
+        let (mode, x, y, snapped) = snap_drop_position(1800, 50, work, 450, 54, 1.5);
+        assert!(snapped);
+        assert_eq!(mode, IslandMode::Top);
+        assert_eq!((x, y), (1695, 12));
+
+        let (mode, x, y, snapped) = snap_drop_position(1800, 2030, work, 450, 54, 1.5);
+        assert!(snapped);
+        assert_eq!(mode, IslandMode::Bottom);
+        assert_eq!((x, y), (1695, 2034));
+    }
+
+    #[test]
+    fn does_not_snap_at_side_edges_or_corners() {
         let work = work();
         for (x, y) in [
-            (1130, 8),    // top edge, horizontally centred
-            (1130, 1356), // bottom edge, horizontally centred
+            (0, 8),       // top-left corner
+            (2260, 8),    // top-right corner
+            (0, 1356),    // bottom-left corner
+            (2260, 1356), // bottom-right corner
             (0, 682),     // left edge, vertically centred
             (2260, 682),  // right edge, vertically centred
+            (1130, 150),  // centered x, too far from the top edge
+            (1130, 1200), // centered x, too far from the bottom edge
+            (1029, 8),    // top edge, just outside the middle x radius
+            (1231, 1356), // bottom edge, just outside the middle x radius
         ] {
             let (mode, sx, sy, snapped) = snap_drop_position(x, y, work, 300, 36, 1.0);
-            assert!(!snapped, "edge position ({x}, {y}) must not snap");
+            assert!(!snapped, "position ({x}, {y}) must not snap");
             assert_eq!(mode, IslandMode::Free);
             assert_eq!((sx, sy), (x, y));
         }
