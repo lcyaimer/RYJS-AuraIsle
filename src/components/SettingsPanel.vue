@@ -50,6 +50,8 @@ import {
   setAutoStart,
 } from "../lib/tauri";
 import { timeAgo } from "../lib/utils";
+// Resolved to a null stub in normal builds; see vite.config.js.
+import { DevDeepseekBalanceSettings } from "@dev-ai-balance";
 
 const { state: battery } = useBattery();
 const clock = useClock();
@@ -65,7 +67,7 @@ const sections = [
 const activeSection = ref("appearance");
 const contentRef = ref(null);
 const action = ref(null);
-const runtime = ref({ version: "0.3.1", os: "windows", arch: "" });
+const runtime = ref({ version: "0.3.2", os: "windows", arch: "" });
 const tauriEnv = isTauri();
 const autoStartBusy = ref(false);
 const autoStartError = ref("");
@@ -480,6 +482,11 @@ onBeforeUnmount(() => {
             <AlertCircle :size="11" /> {{ autoStartError }}
           </p>
         </div>
+
+        <component
+          :is="DevDeepseekBalanceSettings"
+          v-if="DevDeepseekBalanceSettings"
+        />
 
         <div class="setting-card setting-rows">
           <div class="setting-row">

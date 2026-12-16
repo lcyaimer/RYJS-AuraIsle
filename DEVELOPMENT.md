@@ -123,6 +123,17 @@ npm run tauri build
 - 可执行文件：`src-tauri/target/release/aura-isle.exe`
 - NSIS 安装包：`src-tauri/target/release/bundle/nsis/`
 
+### 开发版构建（个人开发功能）
+开发版额外包含大岛右上角的 **DeepSeek 余额** 显示；普通用户包不包含该功能，发布给用户时仍使用上面的默认构建命令：
+```bash
+npm run tauri:build:dev-ai
+```
+- 前端通过 Vite 的 `dev-ai` 模式切换 `@dev-ai-balance` 别名：开发版指向真实组件，默认构建指向空 stub，因此普通构建的产物中不会包含 DeepSeek 前端代码或分包。
+- Rust 侧通过 Cargo feature `dev-ai-balance` 控制 `src-tauri/src/dev_balance.rs` 及对应 Tauri 命令是否编译。
+- 开发版在「设置 → 系统」提供「DeepSeek 余额」卡片填写 API Key；Key 使用 Windows DPAPI 加密保存在 `%APPDATA%\com.auraisle.desktop\deepseek-key.dat`（不会回显），也支持通过环境变量 `DEEPSEEK_API_KEY` 提供。
+- 余额由 Rust 直接请求 `GET https://api.deepseek.com/user/balance`，显示在悬停大岛右上角；成功结果缓存 60 秒，设置页可手动刷新。
+- 发布开发版前可用 `npm run build` 检查 `dist/` 中不含 `DeepSeek` 字符串，作为普通构建未打包该功能的校验。
+
 ### 发布产物与管理
 
 - 本地发布目录为 `release/`（不纳入 Git 版本管理），用于存放安装包、免安装版与 `SHA256SUMS.txt` 校验文件。

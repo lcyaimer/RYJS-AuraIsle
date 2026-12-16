@@ -471,7 +471,7 @@ export async function getRuntimeInfo() {
   try {
     return await invoke("runtime_info");
   } catch {
-    return { version: "0.3.1", os: "windows", arch: "" };
+    return { version: "0.3.2", os: "windows", arch: "" };
   }
 }
 

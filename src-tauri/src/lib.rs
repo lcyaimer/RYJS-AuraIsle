@@ -4,6 +4,8 @@ mod audio_meter;
 mod audio_session;
 mod audio_spectrum;
 mod bilibili_selected;
+#[cfg(feature = "dev-ai-balance")]
+mod dev_balance;
 mod hid_battery;
 mod kugou;
 mod kugou_lyrics;
@@ -696,27 +698,9 @@ fn setup_tray(app: &mut tauri::App) -> tauri::Result<()> {
     Ok(())
 }
 
-pub fn run() {
-    tauri::Builder::default()
-        .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
-            if let Some(window) = app.get_webview_window("main") {
-                show_main_window(&window);
-            }
-        }))
-        .plugin(tauri_plugin_autostart::init(
-            tauri_plugin_autostart::MacosLauncher::LaunchAgent,
-            None,
-        ))
-        .plugin(tauri_plugin_http::init())
-        .plugin(tauri_plugin_global_shortcut::Builder::new().build())
-        .manage(placement::IslandPlacement::default())
-        .manage(sub_island::SubIslandState::default())
-        .manage(volume_hud::VolumeHudState::default())
-        .manage(volume_shortcuts::VolumeShortcuts::default())
-        .manage(media::MediaState::default())
-        .manage(active_window::ActiveWindowState::default())
-        .manage(panel_window::PanelState::default())
-        .invoke_handler(tauri::generate_handler![
+macro_rules! aura_invoke_handler {
+    ($($extra:path),* $(,)?) => {
+        tauri::generate_handler![
             placement::sync_island_layout,
             placement::set_island_hovering,
             placement::restore_island_placement,
@@ -779,7 +763,40 @@ pub fn run() {
             notes::create_note,
             notes::update_note,
             notes::delete_note
-        ])
+            $(, $extra)*
+        ]
+    };
+}
+
+pub fn run() {
+    let builder = tauri::Builder::default()
+        .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| {
+            if let Some(window) = app.get_webview_window("main") {
+                show_main_window(&window);
+            }
+        }))
+        .plugin(tauri_plugin_autostart::init(
+            tauri_plugin_autostart::MacosLauncher::LaunchAgent,
+            None,
+        ))
+        .plugin(tauri_plugin_http::init())
+        .plugin(tauri_plugin_global_shortcut::Builder::new().build())
+        .manage(placement::IslandPlacement::default())
+        .manage(sub_island::SubIslandState::default())
+        .manage(volume_hud::VolumeHudState::default())
+        .manage(volume_shortcuts::VolumeShortcuts::default())
+        .manage(media::MediaState::default())
+        .manage(active_window::ActiveWindowState::default())
+        .manage(panel_window::PanelState::default());
+    #[cfg(feature = "dev-ai-balance")]
+    let builder = builder.invoke_handler(aura_invoke_handler!(
+        dev_balance::get_deepseek_key_status,
+        dev_balance::save_deepseek_api_key,
+        dev_balance::get_deepseek_balance
+    ));
+    #[cfg(not(feature = "dev-ai-balance"))]
+    let builder = builder.invoke_handler(aura_invoke_handler!());
+    builder
         .setup(|app| {
             app.manage(reminders::ReminderState::load(app.handle()));
             app.manage(notes::NotesState::load(app.handle()));

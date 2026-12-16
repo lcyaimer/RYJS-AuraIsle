@@ -61,6 +61,8 @@ import {
 } from "../composables/useAppVolume";
 import { settings } from "../composables/useSettings";
 import { formatDate, formatWeekday } from "../lib/utils";
+// Resolved to a null stub in normal builds; see vite.config.js.
+import { DevDeepseekBalanceChip } from "@dev-ai-balance";
 import ScrollingText from "./ScrollingText.vue";
 
 const emit = defineEmits(["open"]);
@@ -269,6 +271,11 @@ async function handleProgressClick(event) {
           </Transition>
         </span>
         <Wifi :size="11" :stroke-width="1.8" class="top-signal" />
+        <component
+          :is="DevDeepseekBalanceChip"
+          v-if="DevDeepseekBalanceChip"
+          @open-settings="openTab('settings')"
+        />
       </span>
     </header>
 

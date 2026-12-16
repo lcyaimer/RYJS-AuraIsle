@@ -1,6 +1,6 @@
 [package]
 name = "aura-isle"
-version = "0.3.1"
+version = "0.3.2"
 description = "灵屿Aura Isle — a dynamic island for your desktop"
 authors = ["灵屿Aura Isle"]
 edition = "2021"
@@ -8,6 +8,10 @@ edition = "2021"
 [lib]
 name = "aura_isle_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
+
+[features]
+default = []
+dev-ai-balance = []
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
