@@ -197,7 +197,7 @@ fn parse_balance(payload: &serde_json::Value) -> Result<DeepSeekBalance, String>
 
 fn fetch_balance(key: &str) -> Result<DeepSeekBalance, String> {
     let client = reqwest::blocking::Client::builder()
-        .user_agent("AuraIsle-Dev/0.3.2 (Windows)")
+        .user_agent("AuraIsle-Dev/0.3.3 (Windows)")
         .timeout(Duration::from_secs(12))
         .build()
         .map_err(|error| format!("无法创建网络请求：{error}"))?;

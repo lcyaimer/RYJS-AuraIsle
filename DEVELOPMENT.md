@@ -132,6 +132,7 @@ npm run tauri:build:dev-ai
 - Rust 侧通过 Cargo feature `dev-ai-balance` 控制 `src-tauri/src/dev_balance.rs` 及对应 Tauri 命令是否编译。
 - 开发版在「设置 → 系统」提供「DeepSeek 余额」卡片填写 API Key；Key 使用 Windows DPAPI 加密保存在 `%APPDATA%\com.auraisle.desktop\deepseek-key.dat`（不会回显），也支持通过环境变量 `DEEPSEEK_API_KEY` 提供。
 - 余额由 Rust 直接请求 `GET https://api.deepseek.com/user/balance`，显示在悬停大岛右上角；成功结果缓存 60 秒，设置页可手动刷新。
+- 开发版同时显示 DeepSeek 谷/峰时段（谷时绿色、峰时红色）与官方价格表，当前时段的输入/输出价格高亮显示。规则为北京时间周一至周五（不含中国法定节假日）9:00–12:00、14:00–18:00 为峰时，其余时段含周末与法定节假日全天为谷时；前端内置 2025–2027 年法定节假日日期，价格常量位于 `src/lib/deepseekPricing.js`。
 - 发布开发版前可用 `npm run build` 检查 `dist/` 中不含 `DeepSeek` 字符串，作为普通构建未打包该功能的校验。
 
 ### 发布产物与管理

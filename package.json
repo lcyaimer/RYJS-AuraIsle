@@ -1,6 +1,6 @@
 {
   "name": "aura-isle",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "灵屿Aura Isle — 灵动岛式桌面通知与系统媒体",
   "type": "module",
   "private": true,
